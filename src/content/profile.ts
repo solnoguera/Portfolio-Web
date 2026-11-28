@@ -6,7 +6,7 @@ export const profile: Profile = {
   stack: "Node.js · React · TypeScript · AI/LLM",
   rotatingDomains: ["Fintech & Payments", "Multi-tenant SaaS", "GovTech", "HealthTech", "Web3", "AI products"],
   tagline:
-    "6+ years shipping high-quality, scalable software where money and compliance are on the line, from a USD 1B+/yr payments platform to LLM features used by 2,000+ government agencies.",
+    "I've spent 6+ years shipping high-quality, scalable software where money and compliance are on the line, from a USD 1B+/yr payments platform to LLM features used by 2,000+ government agencies.",
   summary: [
     "I'm a Senior Full Stack Engineer with over 6 years of experience building web and mobile applications across Fintech & Payments, Multi-tenant SaaS, GovTech, HealthTech and Web3, with TypeScript, React, React Native, Next.js, Node.js, NestJS, Express, PostgreSQL and MongoDB.",
     "I take full ownership of my work and thrive solving complex problems in production: diagnosing root causes from metrics, shipping the fix, running the migration and making sure every affected user gets their money. I've led projects end to end as a sole engineer.",
