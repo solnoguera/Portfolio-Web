@@ -24,11 +24,15 @@ export function Header() {
   const closeMenu = () => dialogRef.current?.close();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div className="glass relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 overflow-hidden rounded-full pr-2 pl-4 shadow-[0_10px_40px_-15px_rgb(0_0_0/0.35)] sm:pl-5">
+        <div
+          aria-hidden="true"
+          className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-[linear-gradient(90deg,var(--grad-from),var(--grad-via),var(--grad-to))]"
+        />
         <a href="#top" className="flex min-h-11 items-center gap-2">
-          <Image src="/images/logo.webp" alt="" width={48} height={48} priority className="dark:invert" />
-          <span className="font-mono text-sm font-semibold">{profile.name}</span>
+          <Image src="/images/logo.webp" alt="" width={36} height={36} priority className="dark:invert" />
+          <span className="font-display text-base font-bold">{profile.name}</span>
           <span className="sr-only">, back to top</span>
         </a>
 
@@ -39,7 +43,7 @@ export function Header() {
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "true" : undefined}
-                  className="relative inline-flex min-h-11 items-center px-3 font-mono text-sm text-muted transition-colors hover:text-fg aria-[current=true]:text-fg after:absolute after:inset-x-3 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform hover:after:scale-x-100 aria-[current=true]:after:scale-x-100"
+                  className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-muted transition-all hover:bg-accent/10 hover:text-fg aria-[current=true]:bg-accent/15 aria-[current=true]:text-fg"
                 >
                   {label}
                 </a>
@@ -52,7 +56,7 @@ export function Header() {
           <a
             href={profile.resumeHref}
             download
-            className="hidden min-h-11 items-center gap-2 px-3 font-mono text-sm font-semibold text-accent hover:underline sm:inline-flex"
+            className="shine hidden min-h-11 items-center gap-2 rounded-full bg-[linear-gradient(110deg,var(--grad-from),var(--grad-via))] px-4 text-sm font-semibold text-on-accent transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
             <Icon name="download" size={16} />
             Resume
@@ -79,7 +83,7 @@ export function Header() {
         ref={dialogRef}
         id="mobile-menu"
         aria-label="Menu"
-        className="m-0 ml-auto h-dvh max-h-none w-full max-w-sm bg-bg p-0 text-fg backdrop:bg-black/50 lg:hidden"
+        className="m-0 ml-auto h-dvh max-h-none w-full max-w-sm bg-bg p-0 text-fg backdrop:bg-black/60 backdrop:backdrop-blur-sm lg:hidden"
         onClick={(event) => {
           if (event.target === event.currentTarget) closeMenu(); // click on backdrop
         }}
@@ -100,7 +104,7 @@ export function Header() {
                     href={`#${id}`}
                     onClick={closeMenu}
                     aria-current={active === id ? "true" : undefined}
-                    className="flex min-h-12 items-center text-2xl font-semibold aria-[current=true]:text-accent"
+                    className="flex min-h-12 items-center font-display text-3xl font-bold transition-colors hover:text-accent aria-[current=true]:text-accent"
                   >
                     {label}
                   </a>
@@ -110,7 +114,7 @@ export function Header() {
                 <a
                   href={profile.resumeHref}
                   download
-                  className="flex min-h-12 items-center gap-2 text-2xl font-semibold text-accent"
+                  className="flex min-h-12 items-center gap-2 font-display text-3xl font-bold text-accent"
                 >
                   Resume <span className="sr-only">(PDF)</span>
                   <Icon name="download" size={22} />

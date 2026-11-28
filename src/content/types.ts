@@ -8,7 +8,10 @@ export interface Profile {
   name: string;
   role: string;
   stack: string;
+  /** Words cycled in the hero ("I build … for ___"). */
+  rotatingDomains: string[];
   tagline: string;
+  summary: string[];
   location: string;
   availability: string;
   email: string;
@@ -18,8 +21,14 @@ export interface Profile {
 }
 
 export interface Metric {
-  value: string;
+  /** Numeric part animated with a count-up; omit for non-numeric values. */
+  value: number | null;
+  prefix?: string;
+  suffix?: string;
+  /** Text shown when value is null, and the accessible text otherwise. */
+  display: string;
   label: string;
+  source: string;
 }
 
 export interface Experience {
@@ -28,6 +37,7 @@ export interface Experience {
   role: string;
   period: string;
   location: string;
+  domains: string[];
   highlights: string[];
   stack: string[];
 }
@@ -62,4 +72,10 @@ export interface CaseStudy {
 export interface SkillGroup {
   category: string;
   items: string[];
+}
+
+export interface Education {
+  institution: string;
+  credential: string;
+  period: string;
 }

@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { profile } from "@/content/profile";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const sans = Inter({ variable: "--font-sans-face", subsets: ["latin"], display: "swap" });
+const display = Space_Grotesk({ variable: "--font-display-face", subsets: ["latin"], display: "swap" });
 const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"], display: "swap" });
 
 const title = `${profile.name} · ${profile.role}`;
 const description =
-  "Senior full stack engineer (Node.js, React, TypeScript) with 6+ years building secure payment, government and blockchain systems and integrating LLMs into production features. Open to remote roles in US/EU time zones.";
+  "Senior Full Stack Engineer (Node.js, React, TypeScript, AI/LLM) with 6+ years across Fintech & Payments, Multi-tenant SaaS, GovTech, HealthTech and Web3. Available immediately for remote roles in US/EU time zones.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -27,6 +28,8 @@ export const metadata: Metadata = {
     "Stripe",
     "LLM",
     "OpenAI API",
+    "Claude Code",
+    "AI",
     "Remote",
   ],
   alternates: { canonical: "/" },
@@ -45,15 +48,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f6f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#000018" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f7fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#07070f" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-theme is replaced before first paint by the inline script, hence suppressHydrationWarning.
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${sans.variable} ${display.variable} ${mono.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

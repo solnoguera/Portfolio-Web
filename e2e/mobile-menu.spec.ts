@@ -26,7 +26,7 @@ test.describe("mobile menu", () => {
     await dialog.getByRole("link", { name: "Skills" }).click();
     await expect(dialog).toBeHidden();
     await expect(page).toHaveURL(/#skills$/);
-    await expect(page.getByRole("heading", { name: /Skills/ })).toBeInViewport();
+    await expect(page.locator("#skills-title")).toBeInViewport();
   });
 
   test("keeps keyboard focus inside the open menu", async ({ page }) => {

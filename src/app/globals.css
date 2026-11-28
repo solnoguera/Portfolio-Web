@@ -4,58 +4,80 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Design tokens. Brand palette kept from the original site (navy, cream,
- * yellow, green, red), recalibrated so every text pair meets WCAG AA:
- *   dark:  fg 15.4:1 · muted 8.4:1 · accent 11.8:1 · green 10.6:1
- *   light: fg 19.2:1 · muted 8.0:1 · accent 6.8:1  · green 6.0:1
+ * Design tokens. Violet / cyan / pink on near-black (dark) or near-white (light).
+ * Every text pair meets WCAG AA against --bg and --surface:
+ *   dark:  fg 17.6:1 · muted 8.1:1 · accent 7.9:1 · accent-2 11.2:1 · accent-3 7.0:1
+ *   light: fg 18.9:1 · muted 7.9:1 · accent 7.1:1 · accent-2 5.4:1  · accent-3 6.1:1
  * Input borders ≥ 3:1 (WCAG 1.4.11).
  */
 :root,
 [data-theme="light"] {
-  --bg: #f6f6f6;
+  --bg: #f7f7fb;
   --surface: #ffffff;
-  --fg: #000018;
+  --glass: rgb(255 255 255 / 0.72);
+  --fg: #0b0b17;
   --muted: #4a4a5e;
-  --border: #dcdde3;
-  --border-strong: #767887;
-  --accent: #b00000;
+  --border: rgb(11 11 23 / 0.1);
+  --border-strong: #75768a;
+  --accent: #6d28d9;
+  --accent-2: #0e7490;
+  --accent-3: #be185d;
   --on-accent: #ffffff;
-  --accent-2: #1f6b43;
-  --shadow: #000018;
+  --grad-from: #6d28d9;
+  --grad-via: #be185d;
+  --grad-to: #0e7490;
+  --blob-1: rgb(139 92 246 / 0.28);
+  --blob-2: rgb(34 211 238 / 0.22);
+  --blob-3: rgb(244 114 182 / 0.22);
+  --grid: rgb(11 11 23 / 0.06);
+  --glow: rgb(109 40 217 / 0.12);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #000018;
-  --surface: #0b0c26;
-  --fg: #e2dfc7;
-  --muted: #a8a690;
-  --border: #26273b;
-  --border-strong: #7a7c9e;
-  --accent: #f9b82c;
-  --on-accent: #000018;
-  --accent-2: #4fd08a;
-  --shadow: #4fd08a;
+  --bg: #07070f;
+  --surface: #0f0f1c;
+  --glass: rgb(18 18 34 / 0.6);
+  --fg: #ededf5;
+  --muted: #a3a3b8;
+  --border: rgb(237 237 245 / 0.1);
+  --border-strong: #7c7c96;
+  --accent: #a78bfa;
+  --accent-2: #22d3ee;
+  --accent-3: #f472b6;
+  --on-accent: #07070f;
+  --grad-from: #a78bfa;
+  --grad-via: #f472b6;
+  --grad-to: #22d3ee;
+  --blob-1: rgb(139 92 246 / 0.35);
+  --blob-2: rgb(34 211 238 / 0.2);
+  --blob-3: rgb(244 114 182 / 0.22);
+  --grid: rgb(237 237 245 / 0.05);
+  --glow: rgb(167 139 250 / 0.16);
   color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-glass: var(--glass);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
   --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-on-accent: var(--on-accent);
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
 
 @layer base {
   html {
-    scroll-padding-top: 5rem; /* keeps anchored headings clear of the sticky header */
+    overflow-x: clip;
+    scroll-padding-top: 6rem; /* keeps anchored headings clear of the floating header */
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -70,6 +92,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   /* Lock page scroll while the mobile menu dialog is open. */
@@ -86,7 +109,359 @@
   :focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* ───────────────────────── Backdrop: aurora + grid ───────────────────────── */
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora::after {
+  /* Fine grid that fades out toward the edges. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+.aurora-blob {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.aurora-blob:nth-child(1) {
+  top: -18vmax;
+  left: -10vmax;
+  background: var(--blob-1);
+  animation: drift-1 22s ease-in-out infinite alternate;
+}
+
+.aurora-blob:nth-child(2) {
+  top: -8vmax;
+  right: -16vmax;
+  background: var(--blob-2);
+  animation: drift-2 26s ease-in-out infinite alternate;
+}
+
+.aurora-blob:nth-child(3) {
+  top: 38vh;
+  left: 30vw;
+  width: 34vmax;
+  height: 34vmax;
+  background: var(--blob-3);
+  animation: drift-3 30s ease-in-out infinite alternate;
+}
+
+@keyframes drift-1 {
+  to {
+    transform: translate(18vw, 14vh) scale(1.15);
+  }
+}
+@keyframes drift-2 {
+  to {
+    transform: translate(-16vw, 22vh) scale(0.9);
+  }
+}
+@keyframes drift-3 {
+  to {
+    transform: translate(-22vw, -12vh) scale(1.2);
+  }
+}
+
+/* Soft light that follows the pointer (fine pointers only, set by <Interactions />). */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 600px;
+  height: 600px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--glow), transparent 65%);
+  transform: translate3d(calc(var(--cx, -1000px) - 300px), calc(var(--cy, -1000px) - 300px), 0);
+  transition: transform 0.25s ease-out;
+}
+
+/* ───────────────────────── Text & surfaces ───────────────────────── */
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--grad-from), var(--grad-via), var(--grad-to), var(--grad-from));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 8s linear infinite;
+}
+
+@keyframes gradient-pan {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Card that lights up under the pointer (coordinates set by <Interactions />). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 60%);
+  transition: opacity 0.3s;
+}
+
+.spotlight::after {
+  /* Gradient border that follows the pointer. */
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    var(--grad-from),
+    var(--grad-via) 40%,
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.3s;
+}
+
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Animated gradient border (featured card, photo ring). */
+.gradient-ring {
+  position: relative;
+  isolation: isolate;
+}
+
+.gradient-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    var(--grad-from),
+    var(--grad-via),
+    var(--grad-to),
+    var(--grad-from)
+  );
+  animation: spin-angle 6s linear infinite;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* 3D tilt (angles set by <Interactions />). */
+.tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out;
+  transform-style: preserve-3d;
+}
+
+/* ───────────────────────── Motion primitives ───────────────────────── */
+
+/* Scroll reveal. Hidden only when the inline head script enabled motion, so content
+   is always visible without JS or with reduced motion. */
+[data-motion] [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+[data-motion] [data-reveal="left"] {
+  transform: translateX(-32px);
+}
+
+[data-motion] [data-reveal="scale"] {
+  transform: scale(0.94);
+}
+
+[data-motion] [data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Hero entrance: plays once on load. */
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+    filter: blur(8px);
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Rotating word in the hero. */
+.word-in {
+  display: inline-block;
+  animation: word-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(60%) rotateX(-60deg);
+    filter: blur(4px);
+  }
+}
+
+/* Infinite ticker. Content is duplicated once; -50% loops seamlessly. */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Button shine sweep on hover. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+
+.shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Reading progress bar in the header (scroll-driven where supported). */
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+
+  /* Timeline rail fills as the experience list scrolls through the viewport. */
+  .timeline-fill {
+    transform-origin: top;
+    animation: grow-y linear both;
+    animation-timeline: view();
+    animation-range: entry 30% exit 40%;
+  }
+}
+
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-out infinite;
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px transparent;
   }
 }
 
@@ -97,5 +472,23 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .scroll-progress,
+  .timeline-fill {
+    animation: none !important;
+    transform: none;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+
+  .tilt {
+    transform: none !important;
+  }
+
+  .cursor-glow {
+    display: none;
   }
 }

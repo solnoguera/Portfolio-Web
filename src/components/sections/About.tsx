@@ -1,44 +1,57 @@
-import Image from "next/image";
+import { education, languages, profile } from "@/content/profile";
 import { SectionHeading } from "../ui/SectionHeading";
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="border-y border-border bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 md:grid-cols-[1fr_280px] lg:py-28">
-        <div>
-          <SectionHeading id="about-title" index="04" title="About" />
-          <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
-            <p>
-              I&apos;m a full stack engineer from Buenos Aires who likes owning problems end to end: sitting with the
-              client to understand what they actually need, making the architecture call, shipping it and being on the
-              hook when production misbehaves.
+    <section id="about" aria-labelledby="about-title" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+      <SectionHeading id="about-title" index="04" eyebrow="About" title="Ownership, end to end" />
+      <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div className="space-y-6 text-lg leading-relaxed">
+          {profile.summary.map((paragraph, i) => (
+            <p key={i} data-reveal style={{ "--delay": `${i * 90}ms` } as React.CSSProperties}>
+              {paragraph}
             </p>
-            <p>
-              Most of my work has lived where correctness matters more than speed: payment flows that must confirm
-              exactly once, compliance-bound software for public agencies and on-chain transfers with no undo. That
-              taught me to design for failure first: idempotency, retries, reconciliation and good metrics. Lately that
-              includes LLM features: wiring the OpenAI API into backend workflows so people can ask questions about
-              their own documents in plain language.
-            </p>
-            <p>
-              I started as a mentored junior and now mentor others through code reviews and pairing. I care about
-              accessible, well-tested interfaces as much as the backend behind them. I&apos;ve worked in English with
-              U.S. teams for 2+ years and I&apos;m finishing my University Technical Degree in Programming at UNAHUR
-              (Dec 2026).
-            </p>
-          </div>
+          ))}
         </div>
-        <div className="relative mx-auto w-full max-w-[280px] self-start md:mt-20">
-          <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 border-2 border-accent-2" />
-          <Image
-            src="/images/profile.webp"
-            alt="Portrait of Sol Noguera"
-            width={640}
-            height={785}
-            loading="lazy"
-            sizes="280px"
-            className="relative w-full border-2 border-fg"
-          />
+
+        <div className="space-y-5">
+          <div data-reveal="scale" className="spotlight glass rounded-3xl p-6">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-accent">Education</h3>
+            <ul className="mt-5 space-y-5">
+              {education.map((e) => (
+                <li key={e.institution}>
+                  <p className="font-display font-bold">{e.credential}</p>
+                  <p className="text-sm text-muted">
+                    {e.institution} · <span className="font-mono">{e.period}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div
+            data-reveal="scale"
+            style={{ "--delay": "120ms" } as React.CSSProperties}
+            className="spotlight glass rounded-3xl p-6"
+          >
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-accent">Languages</h3>
+            <ul className="mt-5 space-y-4">
+              {languages.map((l) => (
+                <li key={l.name}>
+                  <p className="font-display font-bold">{l.name}</p>
+                  <p className="text-sm text-muted">{l.level}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div
+            data-reveal="scale"
+            style={{ "--delay": "240ms" } as React.CSSProperties}
+            className="spotlight glass rounded-3xl p-6"
+          >
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-accent">Based in</h3>
+            <p className="mt-4 font-display font-bold">{profile.location}</p>
+            <p className="text-sm text-muted">{profile.availability}</p>
+          </div>
         </div>
       </div>
     </section>

@@ -8,14 +8,22 @@ import { TagList } from "../ui/Tag";
 
 export function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="border-y border-border bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-        <SectionHeading id="projects-title" index="02" title="Projects" />
+    <section id="projects" aria-labelledby="projects-title">
+      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+        <SectionHeading
+          id="projects-title"
+          index="02"
+          eyebrow="Projects"
+          title="Things I've built"
+          description="A live marketplace I own end to end, plus selected work from past roles."
+        />
         <FeaturedProject />
-        <h3 className="mb-8 mt-20 font-mono text-sm font-semibold uppercase tracking-widest text-muted">More work</h3>
+        <h3 data-reveal className="mt-24 mb-8 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-muted">
+          More work
+        </h3>
         <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <li key={project.title}>
+          {projects.map((project, i) => (
+            <li key={project.title} data-reveal style={{ "--delay": `${i * 120}ms` } as React.CSSProperties}>
               <ProjectCard project={project} />
             </li>
           ))}
@@ -28,66 +36,76 @@ export function Projects() {
 function FeaturedProject() {
   const p = featuredProject;
   return (
-    <article
-      aria-labelledby="featured-title"
-      className="border-2 border-fg bg-bg p-6 shadow-[8px_8px_0_var(--shadow)] sm:p-10"
-    >
-      <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">Featured case study</p>
-      <h3 id="featured-title" className="mt-3 text-2xl font-bold sm:text-3xl">
-        {p.title}
-      </h3>
-      <p className="mt-1 font-mono text-sm text-muted">{p.period}</p>
-      <p className="mt-6 max-w-3xl text-lg leading-relaxed">{p.summary}</p>
+    <div data-reveal="scale" className="gradient-ring tilt rounded-[2rem] shadow-[0_30px_80px_-30px_var(--accent)]">
+      <article aria-labelledby="featured-title" className="spotlight rounded-[2rem] bg-surface p-6 sm:p-12">
+        <p className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          <span aria-hidden="true" className="pulse-dot size-1.5 rounded-full bg-accent" />
+          Featured case study · Live
+        </p>
+        <h3 id="featured-title" className="mt-5 font-display text-3xl font-bold sm:text-5xl">
+          {p.title}
+        </h3>
+        <p className="mt-1 font-mono text-sm text-muted">{p.period}</p>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed">{p.summary}</p>
 
-      <div className="mt-8 border-l-2 border-accent-2 pl-4">
-        <h4 className="font-mono text-sm font-semibold text-accent-2">The problem</h4>
-        <p className="mt-2 max-w-3xl leading-relaxed">{p.problem}</p>
-      </div>
-
-      <h4 className="mt-10 font-mono text-sm font-semibold text-accent-2">Key decisions</h4>
-      <ul className="mt-4 grid gap-6 sm:grid-cols-2">
-        {p.decisions.map((decision) => (
-          <li key={decision.title} className="border border-border bg-surface p-5">
-            <p className="font-semibold">{decision.title}</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{decision.body}</p>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <TagList items={p.stack} label={`${p.title} technologies`} />
-        <div className="flex shrink-0 flex-wrap gap-4">
-          {p.links.map((link, i) => (
-            <ExternalLink
-              key={link.href}
-              href={link.href}
-              className={buttonClasses(i === 0 ? "primary" : "secondary")}
-              showIcon={false}
-            >
-              {link.label}
-              <span className="sr-only"> for {p.title}</span>
-            </ExternalLink>
-          ))}
+        <div className="mt-8 rounded-2xl border-l-4 border-accent-2 bg-bg/60 p-5">
+          <h4 className="font-mono text-sm font-semibold text-accent-2">The problem</h4>
+          <p className="mt-2 max-w-3xl leading-relaxed">{p.problem}</p>
         </div>
-      </div>
-    </article>
+
+        <h4 className="mt-10 font-mono text-sm font-semibold text-accent-2">Key decisions</h4>
+        <ul className="mt-4 grid gap-6 sm:grid-cols-2">
+          {p.decisions.map((decision) => (
+            <li
+              key={decision.title}
+              className="rounded-2xl border border-border bg-bg/60 p-5 transition-transform duration-300 hover:-translate-y-1"
+            >
+              <p className="font-semibold">{decision.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{decision.body}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <TagList items={p.stack} label={`${p.title} technologies`} />
+          <div className="flex shrink-0 flex-wrap gap-4">
+            {p.links.map((link, i) => (
+              <ExternalLink
+                key={link.href}
+                href={link.href}
+                className={buttonClasses(i === 0 ? "primary" : "secondary")}
+                showIcon={false}
+              >
+                {link.label}
+                <span className="sr-only"> for {p.title}</span>
+              </ExternalLink>
+            ))}
+          </div>
+        </div>
+      </article>
+    </div>
   );
 }
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article aria-labelledby={slug(project.title)} className="flex h-full flex-col border border-border bg-bg">
-      <Image
-        src={project.image.src}
-        alt={project.image.alt}
-        width={project.image.width}
-        height={project.image.height}
-        loading="lazy"
-        sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
-        className="aspect-[16/9] w-full border-b border-border object-cover"
-      />
+    <article
+      aria-labelledby={slug(project.title)}
+      className="spotlight glass group flex h-full flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1.5"
+    >
+      <div className="overflow-hidden border-b border-border">
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          width={project.image.width}
+          height={project.image.height}
+          loading="lazy"
+          sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+          className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+      </div>
       <div className="flex flex-1 flex-col p-5">
-        <h4 id={slug(project.title)} className="text-lg font-bold leading-snug">
+        <h4 id={slug(project.title)} className="font-display text-xl leading-snug font-bold">
           {project.title}
         </h4>
         <p className="mt-1 font-mono text-xs text-muted">

@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 for (const theme of ["light", "dark"] as const) {
   test(`has no detectable WCAG 2.2 AA violations in ${theme} theme`, async ({ page }) => {
     await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+    // Audit the settled page: entrance and scroll-reveal animations are skipped with reduced motion.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
