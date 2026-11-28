@@ -5,6 +5,7 @@ import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Impact } from "@/components/sections/Impact";
+import { Interactions } from "@/components/motion/Interactions";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { SkipLink } from "@/components/ui/SkipLink";
@@ -26,7 +27,9 @@ const personJsonLd = {
     "NestJS",
     "PostgreSQL",
     "Payments",
+    "Stripe",
     "LLM integration",
+    "AI-assisted development",
     "Accessibility",
   ],
   sameAs: profile.socials.filter((s) => s.icon !== "mail").map((s) => s.href),
@@ -36,6 +39,12 @@ export default function Home() {
   return (
     <>
       <SkipLink />
+      <div aria-hidden="true" className="aurora">
+        <div className="aurora-blob" />
+        <div className="aurora-blob" />
+        <div className="aurora-blob" />
+      </div>
+      <Interactions />
       <div id="top" />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">

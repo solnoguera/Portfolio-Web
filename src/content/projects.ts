@@ -4,9 +4,9 @@ export const featuredProject: CaseStudy = {
   title: "Decentralized P2P Trading Marketplace",
   period: "2024 – present · solo project",
   summary:
-    "A peer-to-peer trading marketplace I designed and built end to end, owning the architecture, the implementation and every technical decision.",
+    "A live peer-to-peer trading marketplace I designed and built end to end (React, Node.js, MongoDB, Solidity), owning the architecture, the implementation and every technical decision.",
   problem:
-    "Users trade with each other and withdraw real funds on-chain, where a transaction can't be rolled back. The backend has to be the single source of truth without ever holding a balance it can't prove.",
+    "Users trade with each other and withdraw real funds from a shared pool on-chain, where a transaction can't be rolled back. The backend has to be the single source of truth without ever holding a balance it can't prove.",
   decisions: [
     {
       title: "No soft balance",

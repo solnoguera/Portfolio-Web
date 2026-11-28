@@ -19,7 +19,7 @@ const fields: {
 ];
 
 const inputClasses =
-  "mt-2 block w-full border-2 border-border-strong bg-surface px-3 py-2.5 text-base text-fg " +
+  "mt-2 block w-full rounded-xl border-2 border-border-strong bg-bg px-4 py-3 text-base text-fg transition-colors " +
   "placeholder:text-muted focus-visible:border-accent aria-[invalid=true]:border-accent";
 
 export function ContactForm({ sender = sendContact }: { sender?: typeof sendContact }) {

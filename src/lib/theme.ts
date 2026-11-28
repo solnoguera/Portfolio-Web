@@ -6,9 +6,11 @@ const LEGACY_STORAGE_KEY = "current-theme";
 
 /**
  * Runs inline in <head> before first paint: saved choice → OS preference → light.
- * Kept tiny and dependency-free; its SHA-256 is allow-listed in the CSP (netlify.toml).
+ * Also sets data-motion (unless the user prefers reduced motion) so scroll-reveal styles
+ * only hide content when JS is running and animation is welcome.
+ * Kept tiny and dependency-free.
  */
-export const themeInitScript = `(function(){try{var d=document.documentElement,s=localStorage.getItem("${THEME_STORAGE_KEY}")||localStorage.getItem("${LEGACY_STORAGE_KEY}");var t=s==="dark"||s==="light"?s:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.setAttribute("data-theme",t)}catch(e){}})()`;
+export const themeInitScript = `(function(){try{var d=document.documentElement,s=localStorage.getItem("${THEME_STORAGE_KEY}")||localStorage.getItem("${LEGACY_STORAGE_KEY}");var t=s==="dark"||s==="light"?s:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.setAttribute("data-theme",t);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.setAttribute("data-motion","")}catch(e){}})()`;
 
 export function getTheme(): Theme {
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";

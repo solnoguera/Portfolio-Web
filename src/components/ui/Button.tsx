@@ -2,20 +2,16 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 
 type Variant = "primary" | "secondary";
 
-/*
- * The offset "stacked" button is a nod to the original site's identity,
- * rebuilt as a single box-shadow with short transitions (no duplicated spans).
- */
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 border-2 px-5 py-2.5 font-mono text-sm font-semibold tracking-tight " +
-  "transition-[transform,box-shadow] duration-150 ease-out shadow-[4px_4px_0_var(--shadow)] " +
-  "hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_var(--shadow)] " +
-  "active:translate-x-[4px] active:translate-y-[4px] active:shadow-none " +
+  "shine inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold tracking-tight " +
+  "transition-[transform,box-shadow,background-color] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 " +
   "disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "border-accent bg-accent text-on-accent",
-  secondary: "border-fg bg-surface text-fg",
+  primary:
+    "bg-[linear-gradient(110deg,var(--grad-from),var(--grad-via))] text-on-accent " +
+    "shadow-[0_8px_30px_-8px_var(--accent)] hover:shadow-[0_14px_40px_-8px_var(--accent)]",
+  secondary: "glass text-fg hover:border-accent",
 };
 
 export function buttonClasses(variant: Variant = "primary", className = "") {
