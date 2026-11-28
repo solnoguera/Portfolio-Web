@@ -10,7 +10,7 @@ const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"], 
 
 const title = `${profile.name} · ${profile.role}`;
 const description =
-  "Senior Full Stack Engineer (Node.js, React, TypeScript, AI/LLM) with 6+ years across Fintech & Payments, Multi-tenant SaaS, GovTech, HealthTech and Web3. Available immediately for remote roles in US/EU time zones.";
+  "I'm a Senior Full Stack Engineer (Node.js, React, TypeScript, AI/LLM) with 6+ years across Fintech & Payments, Multi-tenant SaaS, GovTech, HealthTech and Web3. I'm available immediately for remote roles in US/EU time zones.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
